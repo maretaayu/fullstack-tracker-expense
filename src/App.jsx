@@ -9,6 +9,7 @@ import Toast from './components/Toast';
 
 function App() {
   const [activeTab, setActiveTab] = useState('dashboard');
+  const [showForm, setShowForm] = useState(false);
   const [transactions, setTransactions] = useState([]);
   const [loading, setLoading] = useState(true);
   const { toasts, addToast } = useToast();
@@ -23,65 +24,72 @@ function App() {
 
   return (
     <div className="app-layout">
+      {/* Top Bar */}
       <nav className="navbar">
-        <div className="navbar-inner">
-          <div className="navbar-brand">
-            <div className="brand-icon">💸</div>
-            <span>ExpenseTracker</span>
-          </div>
-
-          <div className="nav-tabs">
-            <button
-              className={`nav-tab ${activeTab === 'dashboard' ? 'active' : ''}`}
-              onClick={() => setActiveTab('dashboard')}
-            >
-              Dashboard
-            </button>
-            <button
-              className={`nav-tab ${activeTab === 'recap' ? 'active' : ''}`}
-              onClick={() => setActiveTab('recap')}
-            >
-              Monthly Recap
-            </button>
-          </div>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+          <img 
+            src="https://api.dicebear.com/7.x/avataaars/svg?seed=Felix" 
+            alt="User" 
+            className="user-avatar" 
+          />
         </div>
+        <div style={{ fontWeight: 700, fontSize: '1.1rem' }}>
+          {activeTab === 'dashboard' ? 'Home' : 'Recap'}
+        </div>
+        <div className="nav-item">🔔</div>
       </nav>
 
       <main className="main-content">
         {activeTab === 'dashboard' ? (
           <>
-            <div className="page-header">
-              <h1 className="page-title">Dashboard</h1>
-              <p className="page-subtitle">Ringkasan keuangan Anda bulan ini</p>
-            </div>
-
             <SummaryCards transactions={transactions} />
 
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr', gap: '24px' }}>
-              <AddTransactionForm
-                onSuccess={(msg) => addToast(msg, 'success')}
-                onError={(msg) => addToast(msg, 'error')}
-              />
+            {showForm && (
+              <div style={{ marginBottom: '24px' }}>
+                <AddTransactionForm
+                  onSuccess={(msg) => {
+                    addToast(msg, 'success');
+                    setShowForm(false);
+                  }}
+                  onError={(msg) => addToast(msg, 'error')}
+                />
+              </div>
+            )}
 
-              <TransactionList
-                transactions={transactions}
-                loading={loading}
-                onSuccess={(msg) => addToast(msg, 'success')}
-                onError={(msg) => addToast(msg, 'error')}
-              />
-            </div>
+            <TransactionList
+              transactions={transactions}
+              loading={loading}
+              onSuccess={(msg) => addToast(msg, 'success')}
+              onError={(msg) => addToast(msg, 'error')}
+            />
           </>
         ) : (
-          <>
-            <div className="page-header">
-              <h1 className="page-title">Monthly Recap</h1>
-              <p className="page-subtitle">Laporan bulanan pengeluaran & pemasukan</p>
-            </div>
-
-            <MonthlyRecap onError={(msg) => addToast(msg, 'error')} />
-          </>
+          <MonthlyRecap onError={(msg) => addToast(msg, 'error')} />
         )}
       </main>
+
+      {/* Bottom Navigation */}
+      <div className="bottom-nav">
+        <div 
+          className={`nav-item ${activeTab === 'dashboard' ? 'active' : ''}`}
+          onClick={() => setActiveTab('dashboard')}
+        >
+          🏠
+        </div>
+        <div className="nav-item">📊</div>
+        
+        <button className="fab-button" onClick={() => setShowForm(!showForm)}>
+          {showForm ? '×' : '+'}
+        </button>
+
+        <div 
+          className={`nav-item ${activeTab === 'recap' ? 'active' : ''}`}
+          onClick={() => setActiveTab('recap')}
+        >
+          📅
+        </div>
+        <div className="nav-item">⚙️</div>
+      </div>
 
       <Toast toasts={toasts} />
     </div>

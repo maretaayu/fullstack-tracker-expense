@@ -18,22 +18,29 @@ export default function SummaryCards({ transactions }) {
   const balance = totalIncome - totalExpense;
 
   return (
-    <div className="summary-grid">
-      <div className="summary-card balance">
-        <div className="summary-label">Balance</div>
-        <div className="summary-amount">{formatRupiah(balance, true)}</div>
-        <div className="summary-sub">Bulan ini</div>
+    <>
+      <div className="card-balance">
+        <div style={{ opacity: 0.8, fontSize: '0.9rem', marginBottom: '8px' }}>Total Balance</div>
+        <div style={{ fontSize: '2rem', fontWeight: 800 }}>{formatRupiah(balance)}</div>
+        
+        <div style={{ display: 'flex', gap: '20px', marginTop: '24px', opacity: 0.7, fontSize: '0.8rem', letterSpacing: '0.1em' }}>
+          <span>2644</span>
+          <span>7545</span>
+          <span>3867</span>
+          <span>1965</span>
+        </div>
       </div>
-      <div className="summary-card income">
-        <div className="summary-label">Pemasukan</div>
-        <div className="summary-amount">{formatRupiah(totalIncome, true)}</div>
-        <div className="summary-sub">{thisMonth.filter((t) => t.type === 'income').length} transaksi</div>
+
+      <div className="card-summary-row">
+        <div className="card-summary income">
+          <div className="card-summary-label">Total Salary</div>
+          <div className="card-summary-amount">{formatRupiah(totalIncome, true)}</div>
+        </div>
+        <div className="card-summary expense">
+          <div className="card-summary-label">Total Expense</div>
+          <div className="card-summary-amount">{formatRupiah(totalExpense, true)}</div>
+        </div>
       </div>
-      <div className="summary-card expense">
-        <div className="summary-label">Pengeluaran</div>
-        <div className="summary-amount">{formatRupiah(totalExpense, true)}</div>
-        <div className="summary-sub">{thisMonth.filter((t) => t.type === 'expense').length} transaksi</div>
-      </div>
-    </div>
+    </>
   );
 }

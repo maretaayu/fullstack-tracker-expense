@@ -79,28 +79,25 @@ export default function MonthlyRecap({ onError }) {
         <Loader />
       ) : (
         <>
-          <div className="monthly-stats-grid">
-            <div className="stat-card">
-              <div className="stat-label">Total Pemasukan</div>
-              <div className="stat-value" style={{ color: 'var(--success)' }}>
-                {formatRupiah(totalIncome)}
-              </div>
-              <div className="stat-count">{income.length} transaksi</div>
+          <div className="card-summary-row" style={{ marginBottom: '32px' }}>
+            <div className="card-summary" style={{ backgroundColor: 'var(--accent)' }}>
+              <div className="card-summary-label">Total Salary</div>
+              <div className="card-summary-amount">{formatRupiah(totalIncome, true)}</div>
             </div>
-            <div className="stat-card">
-              <div className="stat-label">Total Pengeluaran</div>
-              <div className="stat-value" style={{ color: 'var(--danger)' }}>
-                {formatRupiah(totalExpense)}
-              </div>
-              <div className="stat-count">{expense.length} transaksi</div>
+            <div className="card-summary" style={{ backgroundColor: 'var(--expense)' }}>
+              <div className="card-summary-label">Total Expense</div>
+              <div className="card-summary-amount">{formatRupiah(totalExpense, true)}</div>
             </div>
           </div>
 
-          <div className="section-title">Breakdown Pengeluaran</div>
+          <div className="section-header">
+            <span className="section-title">Analytics</span>
+            <span className="view-all">View All</span>
+          </div>
 
           {sortedCategories.length === 0 ? (
             <div className="no-transactions">
-              Tidak ada pengeluaran bulan ini.
+              No expenses this month.
             </div>
           ) : (
             <div className="category-breakdown">
@@ -109,18 +106,20 @@ export default function MonthlyRecap({ onError }) {
                 const percent = totalExpense > 0 ? (amount / totalExpense) * 100 : 0;
                 
                 return (
-                  <div key={catId} className="cat-row">
-                    <div className="cat-label">
-                      <span>{cat.icon}</span> {cat.label}
+                  <div key={catId} style={{ marginBottom: '20px' }}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '8px' }}>
+                      <div className="tx-title" style={{ fontSize: '0.9rem' }}>
+                        {cat.icon} {cat.label}
+                      </div>
+                      <div className="tx-value" style={{ fontSize: '0.9rem' }}>
+                        {formatRupiah(amount, true)}
+                      </div>
                     </div>
-                    <div className="cat-bar-wrap">
+                    <div className="progress-container">
                       <div 
-                        className="cat-bar" 
-                        style={{ width: `${percent}%` }}
+                        className="progress-fill" 
+                        style={{ width: `${percent}%`, backgroundColor: catId === 'food' ? '#fd5839' : 'var(--accent)' }}
                       ></div>
-                    </div>
-                    <div className="cat-amount">
-                      {formatRupiah(amount, true)}
                     </div>
                   </div>
                 );

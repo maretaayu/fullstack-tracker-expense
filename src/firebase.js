@@ -2,12 +2,12 @@ import { initializeApp } from "firebase/app";
 import { getFirestore } from "firebase/firestore";
 
 const firebaseConfig = {
-  apiKey: "AIzaSyArxf9xv8_FA23qojsMnyj1tRZ-GgF7PpM",
-  authDomain: "fullstack-tracker-expense.firebaseapp.com",
-  projectId: "fullstack-tracker-expense",
-  storageBucket: "fullstack-tracker-expense.firebasestorage.app",
-  messagingSenderId: "225587944214",
-  appId: "1:225587944214:web:f364e9cc6c8041b3dfce37",
+  apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
+  authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN,
+  projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID,
+  storageBucket: import.meta.env.VITE_FIREBASE_STORAGE_BUCKET,
+  messagingSenderId: import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID,
+  appId: import.meta.env.VITE_FIREBASE_APP_ID,
 };
 
 const app = initializeApp(firebaseConfig);
